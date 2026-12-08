@@ -1,0 +1,8 @@
+{# Étape 11C (optionnel) : remplacer form.html par ce contenu #}
+<form method="post">
+  {% csrf_token %}
+  {{ form.name.errors }}
+  <label>Nom de la spécialité</label>
+  {{ form.name }}
+  <button type="submit">Save</button>
+</form>
