@@ -1,10 +1,10 @@
 from django.http import HttpResponse, Http404
 from django.shortcuts import render
 from django.urls import reverse_lazy
-from django.views.generic import ListView, CreateView
-
-from .models import Speciality
-
+from django.views.generic import DeleteView, ListView, CreateView, UpdateView
+from django.contrib.auth.mixins import LoginRequiredMixin
+from .models import Patient, Speciality
+from django.contrib.auth.decorators import login_required
 
 # ===== Étapes 4 et 6 : première View, puis avec paramètre =====
 def Home(request, name):
@@ -34,15 +34,35 @@ def DetailsSpecialty(request, id):
 
 
 # ===== Étape 10 : ListView (CBV) =====
-class ListSpecialtyView(ListView):
+@login_required
+
+class ListSpecialtyView(LoginRequiredMixin, ListView):
     model = Speciality
     template_name = 'accounts/list_specialty.html'
     context_object_name = 'specialties'
 
 
 # ===== Étape 11 : CreateView (CBV) =====
-class AddSpecialtyView(CreateView):
+@login_required
+
+class AddSpecialtyView(LoginRequiredMixin, CreateView):
     model = Speciality
     template_name = 'accounts/form.html'
     fields = ['name']
     success_url = reverse_lazy('listSpecialties')
+
+@login_required
+
+class UpdateSpecialtyView(LoginRequiredMixin, UpdateView):
+    model = Speciality
+    template_name = 'accounts/form.html'
+    fields = ['name']
+    success_url = reverse_lazy('listSpecialties')
+
+@login_required
+
+class DeliteSpecialtyView(LoginRequiredMixin, DeleteView):
+    model = Speciality
+    template_name = 'accounts/confirm_delete.html'
+    success_url = reverse_lazy('listSpecialties')
+
